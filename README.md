@@ -24,6 +24,8 @@
 
 1) データ準備 → 2) プロバイダー側セットアップ → 3) コンシューマ側セットアップ → 4) アプリ起動
 
+![cortex_analyst_nativeapp_quickstart](img/overall_example.png)
+
 ### 1) データ準備（preparation/）
 
 `preparation/load_data.sql` を上から順に実行します。サンプルDB `SAMPLE_REVENUE_TIMESERIES` と 3 テーブルを作成し、CSV をステージ `@raw_data` から取り込みます。
@@ -72,7 +74,6 @@ CSV は `preparation/data/` に同梱されています。`CREATE STAGE raw_data
 ## 注意事項
 
 - 本サンプルは学習目的です。実運用では最小権限の原則に則り、ロール/権限設計や公開フローを整備してください。
-- 参照（Reference）を削除する場合は、各 `register_*` プロシージャの第2引数に `REMOVE` を指定して実行してください。
 
 ## 参考
 
