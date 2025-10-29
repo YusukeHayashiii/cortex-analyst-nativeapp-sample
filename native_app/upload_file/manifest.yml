@@ -1,0 +1,32 @@
+manifest_version: 1
+
+artifacts:
+  setup_script: scripts/setup.sql
+  readme: readme.md
+  
+configuration:
+  log_level: debug
+  trace_level: always
+
+references:
+  - prod_daily_revenue_view:
+      label: "Product Daily Revenue View"
+      description: "Product Daily Revenue View"
+      privileges:
+        - SELECT
+      object_type: TABLE
+      register_callback: code_schema.register_prod_daily_revenue_view
+  - prod_product_dim_view:
+      label: "Product Dimension View"
+      description: "Product Dimension View"
+      privileges:
+        - SELECT
+      object_type: TABLE
+      register_callback: code_schema.register_prod_product_dim_view
+  - prod_region_dim_view:
+      label: "Region Dimension View"
+      description: "Region Dimension View"
+      privileges:
+        - SELECT
+      object_type: TABLE
+      register_callback: code_schema.register_prod_region_dim_view
